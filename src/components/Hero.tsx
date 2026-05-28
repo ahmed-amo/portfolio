@@ -284,7 +284,7 @@ export default function Hero() {
                 </a>
 
                 <a
-                  href="/AHMED_AMOKRANE_SOFTWARE_ENGINEER.pdf"
+                  href="/FULL_STACK_ENGINEER.pdf"
                   download
                   className="group relative inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-white px-4 py-2 sm:px-5 sm:py-2.5 text-sm sm:text-base font-semibold text-zinc-900 shadow-lg shadow-black/25 ring-1 ring-white/80 transition-all duration-200 hover:bg-zinc-100 hover:shadow-xl hover:shadow-black/30"
                 >
