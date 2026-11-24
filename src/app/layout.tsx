@@ -1,25 +1,30 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Poppins, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import SmoothScroll from "@/components/SmoothScroll";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import SmoothScroll from "@/components/motion/SmoothScroll";
+import Preloader from "@/components/motion/Preloader";
 import { Analytics } from "@vercel/analytics/next";
+import { SITE } from "@/lib/constants";
 
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const poppins = Poppins({
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-body",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const mono = JetBrains_Mono({
   subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Ahmed  Amokrane",
-  description: "A futuristic portfolio showcasing my work and skills",
+  title: `${SITE.name} — ${SITE.role}`,
+  description: `${SITE.role} ${SITE.tagline}. ${SITE.proofLine}`,
 };
 
 export default function RootLayout({
@@ -28,15 +33,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0a0a0f] text-white`}
-      >
-        <SmoothScroll>
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
-        </SmoothScroll>
+    <html
+      lang="en"
+      data-theme="ink"
+      className={`${poppins.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="bg-bg text-fg antialiased">
+        <ThemeProvider>
+          <SmoothScroll>
+            <Preloader />
+            <Navbar />
+            <main>{children}</main>
+            <Footer />
+          </SmoothScroll>
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>

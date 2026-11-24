@@ -1,123 +1,133 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useState } from "react";
+import { SITE } from "@/lib/constants";
+import { useTheme } from "@/components/theme/ThemeProvider";
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
+  { href: "#work", label: "Work" },
   { href: "#skills", label: "Skills" },
-  { href: "#achievements", label: "Achievements" },
-  { href: "#contact", label: "Contact" },
+  { href: "#experience", label: "Experience" },
+  { href: "#about", label: "About" },
 ];
 
 export default function Navbar() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const { theme, toggle } = useTheme();
 
   return (
-    <nav
-      className="absolute top-0 left-0 right-0 z-50 bg-transparent"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link
-            href="/"
-            className="hover:opacity-80 transition-opacity"
-          >
-            <Image
-              src="/logo.png"
-              alt="Logo"
-              width={100}
-              height={100}
-              className=" sm:h-18"
-            />
-          </Link>
+    <header className="pointer-events-none fixed top-0 right-0 left-0 z-50 px-3 pt-4 sm:px-5 sm:pt-5">
+      <div className="pointer-events-auto mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full border border-black/5 bg-[#f4f4f5] px-2 py-2 shadow-[0_8px_30px_rgba(0,0,0,0.25)] sm:px-3">
+        {/* Brand */}
+        <Link
+          href="/"
+          className="flex shrink-0 items-center gap-2 rounded-full py-1.5 pr-2 pl-2 sm:pl-3"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black text-[11px] font-bold tracking-tight text-white">
+            AA
+          </span>
+          <span className="hidden text-sm font-semibold tracking-tight text-neutral-900 sm:inline">
+            {SITE.name}
+          </span>
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="relative text-gray-300 hover:text-white transition-colors duration-300 group"
-              >
-                {link.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-linear-to-r from-violet-500 to-cyan-500 transition-all duration-300 group-hover:w-full" />
-              </Link>
-            ))}
-          </div>
-
-          {/* CTA Button */}
-          <div className="hidden md:block">
+        {/* Desktop links */}
+        <nav className="hidden flex-1 items-center justify-center gap-1 md:flex lg:gap-2">
+          {navLinks.map((link) => (
             <a
-              href="#contact"
-              className="group relative text-white font-medium transition-all duration-300"
+              key={link.href}
+              href={link.href}
+              className="rounded-full px-3 py-2 text-[13px] font-medium text-neutral-700 transition hover:bg-black/5 hover:text-neutral-950 lg:px-4"
             >
-              <span className="relative">
-                Get in Touch
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-violet-500 to-cyan-500 group-hover:w-full transition-all duration-500 ease-out" />
-              </span>
+              {link.label}
             </a>
-          </div>
+          ))}
+        </nav>
 
-          {/* Mobile Menu Button */}
+        {/* Right actions */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg hover:bg-violet-500/10 transition-colors"
+            type="button"
+            onClick={toggle}
+            className="hidden items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[11px] font-semibold tracking-wide sm:inline-flex"
+            aria-label="Toggle ink / paper theme"
           >
-            <div className="w-6 h-5 flex flex-col justify-between">
+            <span
+              className={
+                theme === "ink" ? "text-neutral-900" : "text-neutral-400"
+              }
+            >
+              INK
+            </span>
+            <span className="text-neutral-300">/</span>
+            <span
+              className={
+                theme === "paper" ? "text-neutral-900" : "text-neutral-400"
+              }
+            >
+              PAPER
+            </span>
+          </button>
+
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 rounded-full bg-neutral-950 px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-neutral-800 sm:px-5"
+          >
+            Contact
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
+            </span>
+          </a>
+
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+            className="flex h-10 w-10 items-center justify-center rounded-full text-neutral-900 md:hidden"
+          >
+            <div className="flex h-3.5 w-4 flex-col justify-between">
               <span
-                className={`w-full h-0.5 bg-white transition-all duration-300 ${
-                  isMobileMenuOpen ? "rotate-45 translate-y-2" : ""
-                }`}
+                className={`h-0.5 w-full bg-neutral-900 transition ${open ? "translate-y-[6px] rotate-45" : ""}`}
               />
               <span
-                className={`w-full h-0.5 bg-white transition-all duration-300 ${
-                  isMobileMenuOpen ? "opacity-0" : ""
-                }`}
+                className={`h-0.5 w-full bg-neutral-900 transition ${open ? "opacity-0" : ""}`}
               />
               <span
-                className={`w-full h-0.5 bg-white transition-all duration-300 ${
-                  isMobileMenuOpen ? "-rotate-45 -translate-y-2" : ""
-                }`}
+                className={`h-0.5 w-full bg-neutral-900 transition ${open ? "-translate-y-[6px] -rotate-45" : ""}`}
               />
             </div>
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      <div
-        className={`md:hidden transition-all duration-300 overflow-hidden ${
-          isMobileMenuOpen ? "max-h-96" : "max-h-0"
-        }`}
-      >
-        <div className="bg-[#0a0a0f]/95 backdrop-blur-md border-t border-violet-500/10 px-4 py-4 space-y-4">
+      {/* Mobile dropdown */}
+      {open && (
+        <div className="pointer-events-auto mx-auto mt-2 max-w-5xl overflow-hidden rounded-3xl border border-black/5 bg-[#f4f4f5] p-3 shadow-[0_12px_40px_rgba(0,0,0,0.28)] md:hidden">
           {navLinks.map((link) => (
-            <Link
+            <a
               key={link.href}
               href={link.href}
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="block text-gray-300 hover:text-white hover:pl-2 transition-all duration-300"
+              onClick={() => setOpen(false)}
+              className="block rounded-2xl px-4 py-3 text-sm font-medium text-neutral-800 hover:bg-black/5"
             >
               {link.label}
-            </Link>
+            </a>
           ))}
-          <a
-            href="#contact"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="group relative block w-full text-center text-white font-medium py-2 transition-all duration-300"
+          <button
+            type="button"
+            onClick={() => {
+              toggle();
+              setOpen(false);
+            }}
+            className="mt-1 w-full rounded-2xl px-4 py-3 text-left text-sm font-medium text-neutral-600"
           >
-            <span className="relative">
-              Get in Touch
-              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-violet-500 to-cyan-500 group-hover:w-full transition-all duration-500 ease-out" />
-            </span>
-          </a>
+            Theme: {theme === "ink" ? "Ink" : "Paper"}
+          </button>
         </div>
-      </div>
-    </nav>
+      )}
+    </header>
   );
 }
