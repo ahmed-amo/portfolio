@@ -2,11 +2,15 @@
 
 import { useEffect } from "react";
 import type Lenis from "lenis";
-import { prefersReducedMotion } from "@/lib/motion";
+import {
+  isMobileViewport,
+  isTouchDevice,
+  prefersReducedMotion,
+} from "@/lib/motion";
 
 /**
  * Lenis smooth scroll synced with GSAP ScrollTrigger.
- * Dynamic-imported; no-op when prefers-reduced-motion.
+ * Disabled on mobile / touch / reduced-motion — native scroll only.
  */
 export default function SmoothScroll({
   children,
@@ -14,7 +18,9 @@ export default function SmoothScroll({
   children: React.ReactNode;
 }) {
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || isTouchDevice() || isMobileViewport()) {
+      return;
+    }
 
     let destroyed = false;
     let lenis: Lenis | null = null;
@@ -38,7 +44,8 @@ export default function SmoothScroll({
         duration: 1.2,
         easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
-        touchMultiplier: 1.5,
+        syncTouch: false,
+        touchMultiplier: 1,
       });
 
       document.documentElement.classList.add("lenis", "lenis-smooth");

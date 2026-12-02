@@ -14,6 +14,12 @@ export function isTouchDevice(): boolean {
   return window.matchMedia("(pointer: coarse)").matches;
 }
 
+/** Phone / small tablet — use native scroll, no Lenis / no scroll-pin. */
+export function isMobileViewport(): boolean {
+  if (typeof window === "undefined") return true;
+  return window.matchMedia("(max-width: 768px)").matches;
+}
+
 export type CursorState =
   | "default"
   | "link"
