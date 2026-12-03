@@ -239,7 +239,7 @@ export default function Hero() {
 
         {/* Circular portrait */}
         <div className="col-span-12 mt-10 flex items-center justify-center lg:col-span-5 lg:mt-0 lg:justify-end">
-          <div className="relative h-[220px] w-[220px] sm:h-[280px] sm:w-[280px] lg:h-[320px] lg:w-[320px]">
+          <div className="relative h-[260px] w-[260px] sm:h-[340px] sm:w-[340px] lg:h-[400px] lg:w-[400px]">
             <div className="absolute -inset-2 rounded-full border border-line sm:-inset-3" />
             <div className="relative h-full w-full overflow-hidden rounded-full border border-line">
               <Image
@@ -247,8 +247,9 @@ export default function Hero() {
                 alt={SITE.name}
                 fill
                 priority
-                sizes="(max-width: 640px) 220px, (max-width: 1024px) 280px, 320px"
-                className="object-cover object-[center_20%]"
+                quality={100}
+                sizes="(max-width: 640px) 520px, (max-width: 1024px) 680px, 800px"
+                className="object-cover object-[center_18%] [image-rendering:auto]"
               />
             </div>
           </div>
