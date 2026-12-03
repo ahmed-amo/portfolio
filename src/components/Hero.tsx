@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { SITE } from "@/lib/constants";
 import Container from "@/components/ui/Container";
@@ -11,7 +12,7 @@ import {
   splitChars,
 } from "@/lib/motion";
 
-/** Hero: name, role, proof, CTAs — no portrait. */
+/** Hero: name, role, proof, CTAs + circular portrait. */
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const firstRef = useRef<HTMLSpanElement>(null);
@@ -157,7 +158,7 @@ export default function Hero() {
       <HeroWebGL />
 
       <Container className="relative z-10 min-h-[calc(100svh-4rem)] items-center py-12 sm:py-16 lg:py-20">
-        <div className="col-span-12 flex max-w-3xl flex-col justify-center gap-6 lg:col-span-9 lg:gap-7">
+        <div className="col-span-12 flex flex-col justify-center gap-6 lg:col-span-7 lg:gap-7">
           <div className="inline-flex w-fit items-center gap-2 border border-line px-3 py-1.5 backdrop-blur-sm">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-fg opacity-50" />
@@ -233,6 +234,23 @@ export default function Hero() {
               </svg>
               <span>Download resume</span>
             </a>
+          </div>
+        </div>
+
+        {/* Circular portrait */}
+        <div className="col-span-12 mt-10 flex items-center justify-center lg:col-span-5 lg:mt-0 lg:justify-end">
+          <div className="relative h-[220px] w-[220px] sm:h-[280px] sm:w-[280px] lg:h-[320px] lg:w-[320px]">
+            <div className="absolute -inset-2 rounded-full border border-line sm:-inset-3" />
+            <div className="relative h-full w-full overflow-hidden rounded-full border border-line">
+              <Image
+                src="/profile.jpg"
+                alt={SITE.name}
+                fill
+                priority
+                sizes="(max-width: 640px) 220px, (max-width: 1024px) 280px, 320px"
+                className="object-cover object-[center_20%]"
+              />
+            </div>
           </div>
         </div>
       </Container>
