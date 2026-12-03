@@ -1,52 +1,30 @@
+/** Tight skill set from CV — no kitchen-sink stack. */
 export const skillsByCapability = {
-  "AI/ML": ["Python", "FastAPI", "[ADD: CNN / LLM / MLOps when ready]"],
-  Backend: [
-    "PHP",
-    "Laravel",
-    "TypeScript",
-    "NestJS",
-    "Node.js",
-    "REST",
-    "JWT",
-    "OAuth2",
-    "Redis",
+  "AI & Data": [
+    "PyTorch",
+    "CNN / Computer Vision",
+    "NLP",
+    "Pandas · NumPy",
   ],
-  "Frontend & Mobile": [
-    "React",
-    "Next.js",
-    "React Native",
-    "JavaScript",
-    "Tailwind",
-  ],
+  Backend: ["Laravel", "NestJS", "Node.js", "FastAPI", "REST · JWT"],
+  "Frontend & Mobile": ["React", "Next.js", "React Native", "Tailwind"],
   "Cloud & DevOps": [
+    "GCP (Cloud Run · SQL · Storage)",
     "Docker",
     "GitHub Actions",
-    "GCP",
-    "AWS S3",
-    "Nginx",
-    "Linux VPS",
-    "Railway",
   ],
-  Data: ["PostgreSQL", "MySQL", "Prisma", "SQL"],
+  Data: ["PostgreSQL", "MySQL", "Redis", "Prisma"],
 } as const;
 
-/** Moving icon strip — only stack from your facts (no Flutter / TensorFlow). */
+/** Curated icons only — what recruiters should remember. */
 export const skillIcons = [
   {
     name: "TypeScript",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
   },
   {
-    name: "JavaScript",
-    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-  },
-  {
     name: "Python",
     src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-  },
-  {
-    name: "PHP",
-    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",
   },
   {
     name: "Laravel",
@@ -57,82 +35,27 @@ export const skillIcons = [
     src: "https://cdn.simpleicons.org/nestjs/ffffff",
   },
   {
-    name: "Node.js",
-    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+    name: "Next.js",
+    src: "https://cdn.simpleicons.org/nextdotjs/ffffff",
   },
   {
     name: "React",
     src: "https://cdn.simpleicons.org/react/ffffff",
   },
   {
-    name: "Next.js",
-    src: "https://cdn.simpleicons.org/nextdotjs/ffffff",
-  },
-  {
-    name: "React Native",
-    src: "https://cdn.simpleicons.org/react/ffffff",
-  },
-  {
-    name: "Tailwind",
-    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
-  },
-  {
-    name: "Docker",
-    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+    name: "PostgreSQL",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
   },
   {
     name: "GCP",
     src: "https://cdn.simpleicons.org/googlecloud/ffffff",
   },
   {
-    name: "AWS",
-    src: "https://cdn.simpleicons.org/amazonaws/ffffff",
+    name: "Docker",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
   },
   {
-    name: "PostgreSQL",
-    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+    name: "PyTorch",
+    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg",
   },
-  {
-    name: "MySQL",
-    src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
-  },
-  {
-    name: "Redis",
-    src: "https://cdn.simpleicons.org/redis/ffffff",
-  },
-  {
-    name: "Prisma",
-    src: "https://cdn.simpleicons.org/prisma/ffffff",
-  },
-  {
-    name: "GitHub",
-    src: "https://cdn.simpleicons.org/github/ffffff",
-  },
-  {
-    name: "Linux",
-    src: "https://cdn.simpleicons.org/linux/ffffff",
-  },
-  {
-    name: "Railway",
-    src: "https://cdn.simpleicons.org/railway/ffffff",
-  },
-  {
-    name: "FastAPI",
-    src: "https://cdn.simpleicons.org/fastapi/ffffff",
-  },
-] as const;
-
-export const skillMarquee = [
-  "NestJS",
-  "Laravel",
-  "Next.js",
-  "React Native",
-  "PostgreSQL",
-  "GCP",
-  "Docker",
-  "CI/CD",
-  "Redis",
-  "Railway",
-  "FastAPI",
-  "Prisma",
 ] as const;

@@ -2,7 +2,6 @@ import { SITE } from "@/lib/constants";
 import Container from "@/components/ui/Container";
 import MonoLabel from "@/components/ui/MonoLabel";
 
-/** Why: short human About — what you want, not a biography dump. */
 export default function About() {
   return (
     <section id="about" className="section">
@@ -16,26 +15,25 @@ export default function About() {
           </div>
 
           <div className="col-span-12 space-y-6 text-base leading-relaxed text-muted sm:text-lg lg:col-span-7 lg:col-start-6">
+            <p className="text-fg">{SITE.summary}</p>
             <p>
-              I&apos;m {SITE.name.split(" ")[0]} — a full-stack engineer moving
-              into AI engineering. I design, ship, and operate production
-              systems: multi-tenant SaaS, mobile clients, APIs, and cloud
-              deployments.
+              Through{" "}
+              <span className="text-fg">Nova Systems</span> I&apos;ve shipped
+              20+ client products end-to-end. On the AI side, I build systems
+              like RadAgent — CNN vision, agent orchestration, and safety under
+              uncertainty — without overselling academic work as production.
             </p>
             <p>
-              I&apos;m looking for{" "}
-              <span className="text-fg">AI Engineer</span> and{" "}
-              <span className="text-fg">Full-Stack Engineer</span> roles where I
-              own product end-to-end — from data and models to the systems that
-              serve real users on GCP.
+              Looking for{" "}
+              <span className="text-fg">Full Stack</span> and{" "}
+              <span className="text-fg">ML/AI Engineer</span> roles where I own
+              delivery from API to GCP — and can grow applied AI in real
+              products.
             </p>
             <p>
               Based in {SITE.location}. Master&apos;s in AI &amp; Data Science
-              (University of Constantine 2, 2026). Bachelor&apos;s in Software
-              Engineering (2023).
-            </p>
-            <p className="mono text-xs uppercase tracking-[0.14em] text-faint">
-              [ADD: 1–2 personal lines — how you work, what you want next]
+              (Constantine 2, 2026). Bachelor&apos;s in Software Engineering
+              (2023).
             </p>
           </div>
         </div>

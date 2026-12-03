@@ -1,17 +1,18 @@
 /**
- * Single source of truth for public contact / identity links.
- * Do not duplicate these URLs in components.
+ * Single source of truth — aligned to CV (Full Stack & ML/AI Engineer).
  */
 export const SITE = {
   name: "Ahmed Amokrane",
-  role: "AI Engineer & Full-Stack Engineer",
-  tagline: "shipping production systems on GCP",
+  role: "Full Stack & ML/AI Engineer",
+  tagline: "shipping SaaS and AI systems on GCP",
   email: "amokrane.ahmed10@gmail.com",
   location: "Constantine, Algeria",
   github: "https://github.com/ahmed-amo",
-  /** [ADD: canonical LinkedIn URL] — verify before publishing */
+  /** [ADD: canonical LinkedIn URL] */
   linkedin: "[ADD: canonical LinkedIn URL]",
   resumePath: "/Ahmed_Amokrane_AI_Full_Stack_Engineer.pdf",
   proofLine:
-    "Aayla: multi-tenant SaaS live across 20+ restaurants, 12,000+ orders.",
+    "Nova Systems — shipping production SaaS, e-commerce, and mobile for clients.",
+  summary:
+    "Founder & Full Stack Engineer at Nova Systems. I design and ship production web, mobile, and SaaS products — Laravel, Next.js, NestJS, PostgreSQL, GCP — plus applied ML/AI when it creates real product value.",
 } as const;

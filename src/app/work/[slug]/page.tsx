@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { featuredProjects } from "@/lib/projects";
+import { featuredProjects, getProject } from "@/lib/projects";
 import Container from "@/components/ui/Container";
 import MonoLabel from "@/components/ui/MonoLabel";
 
@@ -10,105 +10,125 @@ type PageProps = {
 };
 
 export function generateStaticParams() {
-  return featuredProjects.map((p) => ({ slug: p.id }));
+  return featuredProjects.map((p) => ({ slug: p.slug }));
 }
 
 export default async function CaseStudyPage({ params }: PageProps) {
   const { slug } = await params;
-  const project = featuredProjects.find((p) => p.id === slug);
+  const project = getProject(slug);
   if (!project) notFound();
 
+  const hasPhones = project.phones.length > 0;
+
   return (
-    <article className="section min-h-screen pt-14">
-      <Container className="py-16 sm:py-20">
-        <div className="col-full mb-10">
+    <article className="section min-h-screen pt-20">
+      <Container className="py-12 sm:py-16 lg:py-20">
+        <div className="col-full mb-8 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/#work"
-            className="mono text-[11px] uppercase tracking-[0.16em] text-muted hover:text-fg"
+            className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted hover:text-fg"
           >
             ← Work
           </Link>
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-fg px-5 py-2.5 text-sm font-semibold text-bg"
+          >
+            View live ↗
+          </a>
         </div>
 
-        <header className="col-full grid grid-cols-12 gap-8 border-b border-line pb-10">
-          <div className="col-span-12 lg:col-span-8">
-            <MonoLabel className="text-faint">
-              {project.number} · {project.status} · Stub (Phase 4)
-            </MonoLabel>
-            <h1 className="display mt-4 text-[clamp(2.75rem,8vw,6rem)]">
-              {project.title}
-            </h1>
-            <p className="mt-4 max-w-2xl text-base text-muted sm:text-lg">
-              {project.tagline}
-            </p>
-          </div>
-
-          <aside className="col-span-12 space-y-4 border border-line p-5 lg:col-span-4">
-            <MonoLabel className="text-faint">Metadata</MonoLabel>
-            <dl className="space-y-3 text-sm">
-              <div className="flex justify-between gap-4 border-b border-line pb-2">
-                <dt className="text-faint">Status</dt>
-                <dd>{project.status}</dd>
-              </div>
-              <div className="border-b border-line pb-2">
-                <dt className="mb-2 text-faint">Stack</dt>
-                <dd className="mono text-[11px] uppercase tracking-[0.12em] text-muted">
-                  {project.stack.join(" · ")}
-                </dd>
-              </div>
-              {project.links?.map((link) => (
-                <div key={link.url} className="flex justify-between gap-4">
-                  <dt className="text-faint">{link.label}</dt>
-                  <dd>
-                    <a
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline-offset-4 hover:underline"
-                    >
-                      Open ↗
-                    </a>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </aside>
+        <header className="col-full mb-10 max-w-3xl">
+          <MonoLabel className="text-faint">
+            {project.number} · {project.year} · {project.client}
+          </MonoLabel>
+          <h1 className="display mt-4 text-[clamp(2.5rem,7vw,5rem)]">
+            {project.title}
+          </h1>
+          <p className="mt-4 text-base text-muted sm:text-lg">
+            {project.summary}
+          </p>
+          <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+            Built at Nova Systems
+          </p>
         </header>
 
-        {project.image && (
-          <div className="col-full relative mt-10 aspect-[16/9] overflow-hidden border border-line grayscale">
-            <Image
-              src={project.image}
-              alt={`${project.title} preview`}
-              fill
-              sizes="(max-width: 1400px) 100vw, 1400px"
-              className="object-cover object-top"
-              priority
-            />
+        {/* Hero desktop — large, sharp, no crop */}
+        <div className="col-full overflow-hidden border border-line bg-surface">
+          <Image
+            src={project.desktop}
+            alt={`${project.title} desktop`}
+            width={1800}
+            height={1125}
+            priority
+            className="h-auto w-full object-contain object-top"
+            sizes="100vw"
+          />
+        </div>
+
+        {/* Phones — only when phone files exist */}
+        {hasPhones && (
+          <div className="col-full mt-12">
+            <MonoLabel className="text-faint">Mobile</MonoLabel>
+            <div className="mt-6 flex flex-wrap justify-center gap-6 sm:gap-8">
+              {project.phones.map((src, i) => (
+                <div
+                  key={src}
+                  className="w-[42%] max-w-[220px] overflow-hidden rounded-[1.4rem] border border-line bg-black shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:w-[30%] sm:max-w-[260px]"
+                >
+                  <Image
+                    src={src}
+                    alt={`${project.title} phone ${i + 1}`}
+                    width={520}
+                    height={1040}
+                    className="h-auto w-full object-contain"
+                    sizes="260px"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
-        <div className="col-full mt-12 max-w-2xl space-y-4 text-sm leading-relaxed text-muted">
-          <p>
-            Full case study (Problem, Approach, Architecture, Result) lands in
-            Phase 4. No invented metrics or architecture details on this stub.
-          </p>
-          {project.id === "aayla" && (
-            <ul className="mono space-y-2 text-xs text-faint">
-              <li>[ADD: exact GCP services used]</li>
-              <li>
-                [ADD: regions, scaling, monitoring, backup, CI/CD, monthly cost]
-              </li>
-              <li>[ADD: what I personally built]</li>
-            </ul>
-          )}
-          {project.id === "ai-slot" && (
-            <ul className="mono space-y-2 text-xs text-faint">
-              <li>[ADD: project title]</li>
-              <li>[ADD: honest label — Production / Academic / Personal]</li>
-              <li>[ADD: repo or demo link]</li>
-            </ul>
-          )}
+        {/* Gallery — full width, one after another. Never fake as phones. */}
+        {project.gallery.length > 0 && (
+          <div className="col-full mt-16 space-y-8 sm:mt-20 sm:space-y-12">
+            <MonoLabel className="text-faint">Gallery</MonoLabel>
+            {project.gallery.map((src, i) => (
+              <div
+                key={src}
+                className="overflow-hidden border border-line bg-surface"
+              >
+                <Image
+                  src={src}
+                  alt={`${project.title} gallery ${i + 1}`}
+                  width={1800}
+                  height={1200}
+                  className="h-auto w-full object-contain object-top"
+                  sizes="100vw"
+                />
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div className="col-full mt-16 flex flex-wrap items-center gap-4 border-t border-line pt-10">
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex bg-fg px-6 py-3.5 text-sm font-semibold text-bg"
+          >
+            View live ↗
+          </a>
+          <Link
+            href="/#work"
+            className="inline-flex border border-fg px-6 py-3.5 text-sm font-medium"
+          >
+            Back to work
+          </Link>
         </div>
       </Container>
     </article>

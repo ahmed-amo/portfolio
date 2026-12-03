@@ -1,0 +1,138 @@
+[
+  {
+    "slug": "jawda-delivery",
+    "year": 2026,
+    "client": "JAWDA",
+    "liveUrl": "https://jawda-delivery.com/",
+    "title": "Jawda Delivery",
+    "titleEn": "Jawda Delivery",
+    "summary": "livraison reliant clients, restaurants et livreurs dans un écosystème digital conçu pour simplifier les commandes et optimiser les livraisons.",
+    "summaryEn": "delivery connecting customers, restaurants and delivery people in a digital ecosystem designed to simplify orders and optimize deliveries.",
+    "files": [
+      "desktop.webp",
+      "cover.webp",
+      "logo.png",
+      "phone-1.webp",
+      "phone-2.webp",
+      "phone-3.webp",
+      "gallery-1.webp",
+      "gallery-2.webp"
+    ],
+    "hasVideo": false
+  },
+  {
+    "slug": "weliox",
+    "year": 2025,
+    "client": "weliox",
+    "liveUrl": "https://weliox.pro/",
+    "title": "Weliox - B2B SAAS",
+    "titleEn": "Weliox - B2B SAAS",
+    "summary": "plateforme SaaS B2B qui centralise la gestion commerciale, les devis et la facturation pour simplifier les opérations quotidiennes des entreprises.",
+    "summaryEn": "B2B SaaS platform that centralizes commercial management, quotes and invoicing to simplify the daily operations of companies.",
+    "files": [
+      "desktop.webp",
+      "cover.webp",
+      "logo.png",
+      "gallery-1.webp",
+      "gallery-2.webp"
+    ],
+    "hasVideo": false
+  },
+  {
+    "slug": "bebe-dome-ecommerce",
+    "year": 2025,
+    "client": "bébéDome",
+    "liveUrl": "https://bebedome-dz.com/",
+    "title": "Bébé Dôme ",
+    "titleEn": "Bébé Dôme ",
+    "summary": "Développement d'une boutique en ligne dédiée à l'univers du bébé, offrant une expérience d'achat intuitive pour découvrir les produits, explorer les catégories et commander facilement en ligne.",
+    "summaryEn": "Développement d'une boutique en ligne dédiée à l'univers du bébé, offrant une expérience d'achat intuitive pour découvrir les produits, explorer les catégories et commander facilement en ligne.",
+    "files": [
+      "desktop.webp",
+      "cover.webp",
+      "logo.png",
+      "phone-1.webp",
+      "phone-2.webp",
+      "gallery-1.webp",
+      "gallery-2.webp",
+      "gallery-3.webp"
+    ],
+    "hasVideo": true
+  },
+  {
+    "slug": "alkama-cars-company",
+    "year": 2025,
+    "client": "Alkama-Cars Company",
+    "liveUrl": "https://alkama-cars-company.com/",
+    "title": "Alkama Cars Company ",
+    "titleEn": "Alkama Cars Company ",
+    "summary": "Conception et développement d'un système de gestion centralisé pour Alkama Cars, couvrant plus de 5 000 clients et opérant sur un réseau de plus de 10 showrooms.",
+    "summaryEn": "Conception et développement d'un système de gestion centralisé pour Alkama Cars, couvrant plus de 5 000 clients et opérant sur un réseau de plus de 10 showrooms.",
+    "files": [
+      "desktop.webp",
+      "cover.webp",
+      "logo.webp",
+      "phone-1.webp",
+      "phone-2.webp",
+      "gallery-1.webp",
+      "gallery-2.webp"
+    ],
+    "hasVideo": true
+  },
+  {
+    "slug": "zahra-style",
+    "year": 2026,
+    "client": "zahra-style",
+    "liveUrl": "https://zahra-beauty-production.up.railway.app/",
+    "title": "Zahra Style ",
+    "titleEn": "Zahra Style ",
+    "summary": "Développement d'une boutique en ligne dédiée à la mode, offrant une expérience d'achat moderne pour découvrir les collections et commander facilement en ligne.",
+    "summaryEn": "Développement d'une boutique en ligne dédiée à la mode, offrant une expérience d'achat moderne pour découvrir les collections et commander facilement en ligne.",
+    "files": [
+      "desktop.webp",
+      "cover.webp",
+      "logo.png",
+      "phone-1.webp",
+      "phone-2.webp"
+    ],
+    "hasVideo": true
+  },
+  {
+    "slug": "el-baraka-conseil",
+    "year": 2026,
+    "client": "El-Baraka-Conseille",
+    "liveUrl": "https://elbarakaconseil.dz/",
+    "title": "El Baraka Conseil",
+    "titleEn": "El Baraka Conseil",
+    "summary": "Développement d'une plateforme web professionnelle pour renforcer la présence digitale d'El Baraka Conseil, valoriser ses services et faciliter la prise de contact avec de nouveaux clients.",
+    "summaryEn": "Développement d'une plateforme web professionnelle pour renforcer la présence digitale d'El Baraka Conseil, valoriser ses services et faciliter la prise de contact avec de nouveaux clients.",
+    "files": [
+      "desktop.webp",
+      "cover.webp",
+      "logo.png",
+      "phone-1.webp",
+      "phone-2.webp",
+      "phone-3.webp"
+    ],
+    "hasVideo": false
+  },
+  {
+    "slug": "spike-series",
+    "year": 2026,
+    "client": "spikeseries",
+    "liveUrl": "https://spikeserieseu.es/",
+    "title": "Spike Series",
+    "titleEn": "Spike Series",
+    "summary": " plateforme digitale dédiée à l'esport, conçue pour renforcer la visibilité des compétitions, valoriser la communauté gaming et offrir une expérience moderne aux passionnés.",
+    "summaryEn": "digital platform dedicated to esports, designed to strengthen the visibility of competitions, promote the gaming community and offer a modern experience to enthusiasts.",
+    "files": [
+      "desktop.webp",
+      "cover.webp",
+      "logo.png",
+      "gallery-1.webp",
+      "gallery-2.webp",
+      "gallery-3.webp"
+    ],
+    "hasVideo": false
+  }
+]

@@ -2,7 +2,7 @@ import { education, experience, languages } from "@/lib/experience";
 import Container from "@/components/ui/Container";
 import MonoLabel from "@/components/ui/MonoLabel";
 
-/** Why: impact timeline from 2024 — no vanity years or fake %. */
+/** Impact-first timeline — CV experience only. */
 export default function Experience() {
   return (
     <section id="experience" className="section section--invert">
@@ -12,8 +12,9 @@ export default function Experience() {
           <h2 className="display mt-3 text-[clamp(2.5rem,6vw,4.5rem)]">
             Experience
           </h2>
-          <p className="mt-3 mono text-[11px] uppercase tracking-[0.14em] opacity-50">
-            Professional work from 2024
+          <p className="mt-3 max-w-lg text-sm opacity-60">
+            Founder-led delivery and production SaaS — numbers from shipped
+            systems.
           </p>
         </div>
 
@@ -25,8 +26,9 @@ export default function Experience() {
             >
               <div className="col-span-12 mb-3 sm:col-span-3 sm:mb-0">
                 <MonoLabel className="opacity-50">{job.period}</MonoLabel>
-                <p className="mt-2 mono text-[10px] opacity-40">
+                <p className="mt-2 font-mono text-[10px] opacity-40">
                   {String(index + 1).padStart(2, "0")}
+                  {job.live ? " · LIVE" : ""}
                 </p>
               </div>
               <div className="col-span-12 sm:col-span-9">
@@ -51,7 +53,7 @@ export default function Experience() {
             <ul className="mt-4 space-y-4">
               {education.map((ed) => (
                 <li key={ed.title}>
-                  <p className="mono text-[10px] uppercase tracking-[0.14em] opacity-40">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] opacity-40">
                     {ed.period}
                   </p>
                   <p className="mt-1 text-base">{ed.title}</p>
@@ -69,7 +71,7 @@ export default function Experience() {
                   className="flex justify-between border-b border-current/15 py-2 text-sm"
                 >
                   <span>{lang.name}</span>
-                  <span className="mono text-[11px] uppercase tracking-[0.14em] opacity-50">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] opacity-50">
                     {lang.level}
                   </span>
                 </li>

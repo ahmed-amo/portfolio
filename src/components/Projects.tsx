@@ -1,215 +1,129 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useSyncExternalStore } from "react";
 import { featuredProjects } from "@/lib/projects";
+import Container from "@/components/ui/Container";
 import MonoLabel from "@/components/ui/MonoLabel";
-import {
-  isMobileViewport,
-  prefersReducedMotion,
-} from "@/lib/motion";
-
-function subscribeViewport(onChange: () => void) {
-  const mq = window.matchMedia("(max-width: 768px)");
-  mq.addEventListener("change", onChange);
-  return () => mq.removeEventListener("change", onChange);
-}
 
 export { featuredProjects } from "@/lib/projects";
-export type { FeaturedProject } from "@/lib/projects";
-
-function ProjectCard({
-  project,
-  index,
-  compact,
-}: {
-  project: (typeof featuredProjects)[number];
-  index: number;
-  compact?: boolean;
-}) {
-  return (
-    <article
-      className={
-        compact
-          ? "relative flex min-h-[70vh] w-full flex-col justify-end border-b border-line px-5 pb-12 pt-10"
-          : "relative flex h-full w-[min(100vw,900px)] shrink-0 flex-col justify-end border-r border-line px-6 pb-16 sm:px-10 lg:w-[85vw] lg:max-w-[1000px] lg:px-14"
-      }
-    >
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        {project.image ? (
-          <Image
-            src={project.image}
-            alt=""
-            fill
-            sizes={compact ? "100vw" : "1000px"}
-            className="object-cover object-top opacity-[0.2] grayscale"
-            priority={index === 0}
-          />
-        ) : (
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_40%,#2a2a2a_0%,transparent_55%)]" />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/85 to-bg/40" />
-      </div>
-
-      <p className="display text-[clamp(4rem,16vw,11rem)] leading-none text-fg/12">
-        {project.number}
-      </p>
-
-      <div className="mt-1 flex flex-wrap items-baseline gap-3">
-        <h3 className="display text-[clamp(2rem,7vw,5rem)]">{project.title}</h3>
-        <MonoLabel className="text-faint">{project.status}</MonoLabel>
-      </div>
-
-      <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted sm:text-base">
-        {project.tagline}
-      </p>
-
-      <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
-        {project.stack.join(" · ")}
-      </p>
-
-      <div className="mt-8 flex flex-wrap items-center gap-3">
-        <Link
-          href={project.href}
-          className="inline-flex bg-fg px-5 py-3 text-sm font-semibold text-bg transition hover:opacity-90"
-        >
-          Open case study
-        </Link>
-        {project.links?.map((link) => (
-          <a
-            key={link.url}
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex border border-fg px-5 py-3 text-sm font-medium transition hover:bg-fg hover:text-bg"
-          >
-            {link.label} ↗
-          </a>
-        ))}
-      </div>
-    </article>
-  );
-}
+export type { PortfolioProject as FeaturedProject } from "@/lib/projects";
 
 /**
- * Desktop: pinned horizontal scroll.
- * Mobile: normal vertical stack — no pin, no Lenis fight.
+ * Homepage work rows — desktop.webp full width, logo + soft glow,
+ * optional phone overlap, year / title / summary / View live.
  */
 export default function Projects() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const mobile = useSyncExternalStore(
-    subscribeViewport,
-    isMobileViewport,
-    () => true
-  );
-
-  useEffect(() => {
-    if (mobile || prefersReducedMotion()) return;
-
-    const section = sectionRef.current;
-    const track = trackRef.current;
-    if (!section || !track) return;
-
-    let ctx: { revert: () => void } | undefined;
-    let cancelled = false;
-
-    (async () => {
-      const [gsapMod, stMod] = await Promise.all([
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-      ]);
-      if (cancelled) return;
-
-      const gsap = gsapMod.default;
-      const { ScrollTrigger } = stMod;
-      gsap.registerPlugin(ScrollTrigger);
-
-      const getScroll = () =>
-        Math.max(0, track.scrollWidth - window.innerWidth);
-
-      ctx = gsap.context(() => {
-        gsap.to(track, {
-          x: () => -getScroll(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: () => `+=${getScroll() + window.innerHeight * 0.4}`,
-            pin: true,
-            scrub: 1,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-        });
-      }, section);
-
-      ScrollTrigger.refresh();
-    })();
-
-    return () => {
-      cancelled = true;
-      ctx?.revert();
-    };
-  }, [mobile]);
-
-  if (mobile) {
-    return (
-      <section id="work" className="section relative">
-        <div className="px-5 pt-16 pb-6 sm:px-8">
-          <MonoLabel className="text-faint">02 — Work</MonoLabel>
-          <h2 className="display mt-2 text-[clamp(2rem,8vw,3rem)]">
-            Featured work
-          </h2>
-          <p className="mt-2 max-w-sm text-sm text-muted">
-            Production systems — scroll normally.
-          </p>
-        </div>
-        <div>
-          {featuredProjects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              compact
-            />
-          ))}
-        </div>
-      </section>
-    );
-  }
-
   return (
-    <section
-      ref={sectionRef}
-      id="work"
-      className="section relative overflow-hidden"
-    >
-      <div className="pointer-events-none absolute top-8 left-4 z-20 px-2 sm:left-8 lg:left-10">
-        <MonoLabel className="text-faint">02 — Work</MonoLabel>
-        <h2 className="display mt-2 text-[clamp(2rem,5vw,3.5rem)]">
-          Featured work
-        </h2>
-        <p className="mt-2 max-w-xs text-sm text-muted">
-          Keep scrolling — gallery moves horizontally.
-        </p>
-      </div>
-
-      <div
-        ref={trackRef}
-        className="flex h-[100svh] w-max items-stretch pt-28 will-change-transform sm:pt-32"
-      >
-        {featuredProjects.map((project, index) => (
-          <ProjectCard key={project.id} project={project} index={index} />
-        ))}
-
-        <div className="flex h-full w-[35vw] shrink-0 items-center justify-center px-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-faint">
-            Keep scrolling ↓
+    <section id="work" className="section">
+      <Container className="py-16 sm:py-20 lg:py-24">
+        <div className="col-full mb-10 sm:mb-14">
+          <MonoLabel className="text-faint">02 — Work</MonoLabel>
+          <h2 className="display mt-3 text-[clamp(2.5rem,6vw,4.5rem)]">
+            Selected work
+          </h2>
+          <p className="mt-3 max-w-xl text-sm text-muted">
+            Client products shipped through Nova Systems — live links only.
           </p>
         </div>
-      </div>
+
+        <ul className="col-full space-y-16 sm:space-y-24">
+          {featuredProjects.map((project) => {
+            const phonePreview = project.phones[0];
+            return (
+              <li key={project.slug} className="border-t border-line pt-10">
+                <div className="grid grid-cols-12 gap-6 lg:gap-10">
+                  {/* Visual stage */}
+                  <div className="relative col-span-12 lg:col-span-8">
+                    <Link
+                      href={`/work/${project.slug}`}
+                      className="group relative block"
+                    >
+                      <div className="relative w-full overflow-hidden border border-line bg-surface">
+                        <Image
+                          src={project.desktop}
+                          alt={`${project.title} desktop`}
+                          width={1600}
+                          height={1000}
+                          className="h-auto w-full object-contain object-top transition duration-500 group-hover:opacity-95"
+                          sizes="(max-width: 1024px) 100vw, 66vw"
+                          priority={project.slug === "jawda-delivery"}
+                        />
+
+                        {/* Logo on bottom line + soft brand glow (no color plate) */}
+                        <div className="absolute bottom-0 left-0 right-0 flex items-end px-4 pb-4 sm:px-6 sm:pb-5">
+                          <div className="relative">
+                            <div
+                              className="pointer-events-none absolute -inset-6 rounded-full bg-white/25 blur-2xl"
+                              aria-hidden
+                            />
+                            <Image
+                              src={project.logo}
+                              alt=""
+                              width={72}
+                              height={72}
+                              className="relative h-10 w-10 object-contain sm:h-12 sm:w-12"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      {phonePreview && (
+                        <div className="pointer-events-none absolute -right-2 bottom-[-6%] w-[28%] max-w-[140px] sm:-right-3 sm:max-w-[160px] lg:-right-6 lg:max-w-[180px]">
+                          <div className="overflow-hidden rounded-[1.1rem] border border-line bg-black shadow-[0_20px_50px_rgba(0,0,0,0.55)]">
+                            <Image
+                              src={phonePreview}
+                              alt=""
+                              width={360}
+                              height={720}
+                              className="h-auto w-full object-contain"
+                              sizes="180px"
+                            />
+                          </div>
+                        </div>
+                      )}
+                    </Link>
+                  </div>
+
+                  {/* Copy */}
+                  <div className="col-span-12 flex flex-col justify-center lg:col-span-4 lg:pl-2">
+                    <MonoLabel className="text-faint">{project.year}</MonoLabel>
+                    <h3 className="display mt-3 text-[clamp(1.75rem,4vw,2.75rem)]">
+                      <Link
+                        href={`/work/${project.slug}`}
+                        className="hover:opacity-80"
+                      >
+                        {project.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+                      Client · {project.client}
+                    </p>
+                    <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+                      {project.summary}
+                    </p>
+                    <div className="mt-7 flex flex-wrap gap-3">
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 bg-fg px-5 py-3 text-sm font-semibold text-bg transition hover:opacity-90"
+                      >
+                        View live
+                        <span aria-hidden>↗</span>
+                      </a>
+                      <Link
+                        href={`/work/${project.slug}`}
+                        className="inline-flex border border-fg px-5 py-3 text-sm font-medium transition hover:bg-fg hover:text-bg"
+                      >
+                        Case study
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </Container>
     </section>
   );
 }
