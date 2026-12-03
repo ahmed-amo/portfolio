@@ -8,8 +8,7 @@ export const SITE = {
   email: "amokrane.ahmed10@gmail.com",
   location: "Constantine, Algeria",
   github: "https://github.com/ahmed-amo",
-  /** [ADD: canonical LinkedIn URL] */
-  linkedin: "[ADD: canonical LinkedIn URL]",
+  linkedin: "https://www.linkedin.com/in/ahmed-amokrane-95122334b/",
   resumePath: "/Ahmed_Amokrane_AI_Full_Stack_Engineer.pdf",
   proofLine:
     "Nova Systems — shipping production SaaS, e-commerce, and mobile for clients.",

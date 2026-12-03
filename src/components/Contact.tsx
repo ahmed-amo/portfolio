@@ -6,19 +6,28 @@ import { SITE } from "@/lib/constants";
 import Container from "@/components/ui/Container";
 import MonoLabel from "@/components/ui/MonoLabel";
 
-/** Why: easy reach, no phone in plain text, env-based EmailJS. */
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    subject: "",
     message: "",
     company: "",
   });
+  const [copied, setCopied] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">(
     "idle"
   );
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${SITE.email}`;
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,7 +52,7 @@ export default function Contact() {
         {
           from_name: formData.name,
           from_email: formData.email,
-          subject: formData.subject,
+          subject: `Portfolio — ${formData.name}`,
           message: formData.message,
         },
         publicKey
@@ -51,13 +60,7 @@ export default function Contact() {
 
       if (result.status === 200) {
         setSubmitStatus("success");
-        setFormData({
-          name: "",
-          email: "",
-          subject: "",
-          message: "",
-          company: "",
-        });
+        setFormData({ name: "", email: "", message: "", company: "" });
         setTimeout(() => setSubmitStatus("idle"), 5000);
       }
     } catch {
@@ -68,75 +71,69 @@ export default function Contact() {
     }
   };
 
+  const links = [
+    { label: "GitHub", href: SITE.github, external: true },
+    ...(SITE.linkedin.startsWith("http")
+      ? [{ label: "LinkedIn", href: SITE.linkedin, external: true }]
+      : []),
+    { label: "Resume", href: SITE.resumePath, external: false, download: true },
+  ];
+
   return (
-    <section id="contact" className="section section--invert">
-      <Container className="py-16 sm:py-20 lg:py-24">
-        <div className="col-full mb-10 sm:mb-14">
-          <MonoLabel>06 — Get in touch</MonoLabel>
-          <h2 className="display mt-3 text-[clamp(2.5rem,6vw,4.5rem)]">
-            Get in touch
+    <section id="contact" className="section">
+      <Container className="py-20 sm:py-24 lg:py-28">
+        <div className="col-full">
+          <MonoLabel className="text-faint">06 — Contact</MonoLabel>
+
+          <h2 className="display mt-4 max-w-[12ch] text-[clamp(3rem,10vw,7rem)]">
+            Let&apos;s work
           </h2>
-          <p className="mt-3 max-w-md text-sm opacity-60">
-            Open to AI Engineer and Full-Stack roles. Email or LinkedIn — phone
-            is not published here.
+
+          <p className="mt-5 max-w-xl text-base text-muted sm:text-lg">
+            Open to Full Stack and ML/AI roles. Prefer email — I reply fast.
           </p>
-        </div>
 
-        <div className="col-full grid grid-cols-12 gap-10 lg:gap-16">
-          <ul className="col-span-12 space-y-0 border-t border-current/20 md:col-span-5">
-            {(
-              [
-                {
-                  label: "Email",
-                  value: SITE.email,
-                  href: `mailto:${SITE.email}`,
-                },
-                { label: "GitHub", value: "ahmed-amo", href: SITE.github },
-                {
-                  label: "LinkedIn",
-                  value: SITE.linkedin.startsWith("http")
-                    ? "Profile"
-                    : SITE.linkedin,
-                  href: SITE.linkedin.startsWith("http")
-                    ? SITE.linkedin
-                    : undefined,
-                },
-                {
-                  label: "Resume",
-                  value: "PDF",
-                  href: SITE.resumePath,
-                  download: true,
-                },
-              ] as const
-            ).map((item) => (
-              <li
-                key={item.label}
-                className="flex items-baseline justify-between gap-4 border-b border-current/20 py-4"
+          {/* Primary email action */}
+          <div className="mt-10 flex flex-col gap-3 border-y border-line py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+            <a
+              href={`mailto:${SITE.email}`}
+              className="break-all text-xl font-semibold tracking-tight text-fg transition hover:opacity-70 sm:text-2xl lg:text-3xl"
+            >
+              {SITE.email}
+            </a>
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="inline-flex w-fit shrink-0 items-center gap-2 border border-fg px-5 py-3 text-sm font-semibold transition hover:bg-fg hover:text-bg"
+            >
+              {copied ? "Copied" : "Copy email"}
+            </button>
+          </div>
+
+          {/* Quick links */}
+          <div className="mt-6 flex flex-wrap gap-3">
+            {links.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                {...(link.external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+                {...("download" in link && link.download
+                  ? { download: true }
+                  : {})}
+                className="inline-flex items-center gap-2 bg-fg px-5 py-3 text-sm font-semibold text-bg transition hover:opacity-90"
               >
-                <MonoLabel className="opacity-45">{item.label}</MonoLabel>
-                {item.href ? (
-                  <a
-                    href={item.href}
-                    {...("download" in item && item.download
-                      ? { download: true }
-                      : {})}
-                    {...(item.href.startsWith("http")
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                    className="text-sm underline-offset-4 hover:underline"
-                  >
-                    {item.value}
-                  </a>
-                ) : (
-                  <span className="mono text-xs opacity-45">{item.value}</span>
-                )}
-              </li>
+                {link.label}
+                {link.external ? <span aria-hidden>↗</span> : null}
+              </a>
             ))}
-          </ul>
+          </div>
 
+          {/* Compact form */}
           <form
             onSubmit={handleSubmit}
-            className="col-span-12 space-y-4 border border-current p-5 sm:p-6 md:col-span-7"
+            className="mt-14 grid max-w-3xl gap-0 border border-line"
           >
             <input
               type="text"
@@ -151,9 +148,11 @@ export default function Contact() {
               aria-hidden="true"
             />
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="block space-y-2 text-sm">
-                <MonoLabel className="opacity-50">Name</MonoLabel>
+            <div className="grid sm:grid-cols-2">
+              <label className="block border-b border-line px-4 py-4 sm:border-r">
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
+                  Name
+                </span>
                 <input
                   required
                   name="name"
@@ -161,11 +160,14 @@ export default function Contact() {
                   onChange={(e) =>
                     setFormData({ ...formData, name: e.target.value })
                   }
-                  className="w-full border border-current/25 bg-transparent px-3 py-2.5 outline-none focus:border-current"
+                  placeholder="Your name"
+                  className="mt-2 w-full bg-transparent text-base text-fg outline-none placeholder:text-faint"
                 />
               </label>
-              <label className="block space-y-2 text-sm">
-                <MonoLabel className="opacity-50">Email</MonoLabel>
+              <label className="block border-b border-line px-4 py-4">
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
+                  Email
+                </span>
                 <input
                   required
                   type="email"
@@ -174,54 +176,50 @@ export default function Contact() {
                   onChange={(e) =>
                     setFormData({ ...formData, email: e.target.value })
                   }
-                  className="w-full border border-current/25 bg-transparent px-3 py-2.5 outline-none focus:border-current"
+                  placeholder="you@company.com"
+                  className="mt-2 w-full bg-transparent text-base text-fg outline-none placeholder:text-faint"
                 />
               </label>
             </div>
 
-            <label className="block space-y-2 text-sm">
-              <MonoLabel className="opacity-50">Subject</MonoLabel>
-              <input
-                required
-                name="subject"
-                value={formData.subject}
-                onChange={(e) =>
-                  setFormData({ ...formData, subject: e.target.value })
-                }
-                className="w-full border border-current/25 bg-transparent px-3 py-2.5 outline-none focus:border-current"
-              />
-            </label>
-
-            <label className="block space-y-2 text-sm">
-              <MonoLabel className="opacity-50">Message</MonoLabel>
+            <label className="block border-b border-line px-4 py-4">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
+                Message
+              </span>
               <textarea
                 required
                 name="message"
-                rows={5}
+                rows={4}
                 value={formData.message}
                 onChange={(e) =>
                   setFormData({ ...formData, message: e.target.value })
                 }
-                className="w-full resize-none border border-current/25 bg-transparent px-3 py-2.5 outline-none focus:border-current"
+                placeholder="Role, project, or intro…"
+                className="mt-2 w-full resize-none bg-transparent text-base text-fg outline-none placeholder:text-faint"
               />
             </label>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full bg-current px-4 py-3 text-sm font-medium disabled:opacity-50"
-              style={{ color: "var(--invert-bg)" }}
-            >
-              {isSubmitting ? "Sending…" : "Send message"}
-            </button>
+            <div className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
+                {SITE.location} · No phone published
+              </p>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="inline-flex items-center justify-center gap-2 bg-fg px-6 py-3 text-sm font-semibold text-bg disabled:opacity-50"
+              >
+                {isSubmitting ? "Sending…" : "Send message"}
+              </button>
+            </div>
 
             {submitStatus === "success" && (
-              <p className="text-sm opacity-70">Message sent. I&apos;ll reply soon.</p>
+              <p className="border-t border-line px-4 py-3 text-sm text-muted">
+                Sent. I&apos;ll get back to you soon.
+              </p>
             )}
             {submitStatus === "error" && (
-              <p className="text-sm opacity-70">
-                Could not send. Email {SITE.email} or set EmailJS keys in{" "}
-                <code className="mono text-xs">.env.local</code>.
+              <p className="border-t border-line px-4 py-3 text-sm text-muted">
+                Couldn&apos;t send the form — email me directly at {SITE.email}.
               </p>
             )}
           </form>

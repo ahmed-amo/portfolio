@@ -46,4 +46,4 @@ Featured work (exactly four): **Aayla**, **Alkama Cars**, **Weliox**, **AI proje
 
 - GitHub: [ahmed-amo](https://github.com/ahmed-amo)
 - Email: amokrane.ahmed10@gmail.com
-- LinkedIn: [ADD: canonical LinkedIn URL]
+- LinkedIn: [ahmed-amokrane](https://www.linkedin.com/in/ahmed-amokrane-95122334b/)
