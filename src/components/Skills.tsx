@@ -12,7 +12,7 @@ export default function Skills() {
     <section id="skills" className="section overflow-hidden">
       <Container className="py-16 sm:py-20 lg:py-24">
         <div className="col-full mb-10 sm:mb-14">
-          <MonoLabel className="text-faint">03 — Skills</MonoLabel>
+          <MonoLabel className="text-faint">04 — Skills</MonoLabel>
           <h2 className="display mt-3 text-[clamp(2.5rem,6vw,4.5rem)]">
             Capabilities
           </h2>

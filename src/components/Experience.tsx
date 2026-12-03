@@ -8,7 +8,7 @@ export default function Experience() {
     <section id="experience" className="section section--invert">
       <Container className="py-16 sm:py-20 lg:py-24">
         <div className="col-full mb-10 sm:mb-14">
-          <MonoLabel>04 — Experience</MonoLabel>
+          <MonoLabel>01 — Experience</MonoLabel>
           <h2 className="display mt-3 text-[clamp(2.5rem,6vw,4.5rem)]">
             Experience
           </h2>

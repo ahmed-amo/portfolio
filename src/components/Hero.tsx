@@ -212,10 +212,10 @@ export default function Hero() {
 
           <div className="flex flex-wrap items-center gap-3 pt-1 sm:gap-4">
             <a
-              href="#work"
+              href="#experience"
               className="group relative inline-flex items-center gap-2 overflow-hidden bg-fg px-6 py-3.5 text-sm font-semibold tracking-wide text-bg transition duration-300 hover:scale-[1.03] sm:px-7 sm:py-4 sm:text-base"
             >
-              <span className="relative z-10">View work</span>
+              <span className="relative z-10">View experience</span>
               <svg
                 className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                 fill="none"

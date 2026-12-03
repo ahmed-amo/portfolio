@@ -72,7 +72,7 @@ export default function Contact() {
     <section id="contact" className="section section--invert">
       <Container className="py-16 sm:py-20 lg:py-24">
         <div className="col-full mb-10 sm:mb-14">
-          <MonoLabel>06 — Contact</MonoLabel>
+          <MonoLabel>06 — Get in touch</MonoLabel>
           <h2 className="display mt-3 text-[clamp(2.5rem,6vw,4.5rem)]">
             Get in touch
           </h2>

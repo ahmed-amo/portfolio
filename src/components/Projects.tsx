@@ -158,7 +158,7 @@ export default function Projects() {
     return (
       <section id="work" className="section relative">
         <div className="px-5 pt-16 pb-6 sm:px-8">
-          <MonoLabel className="text-faint">01 — Work</MonoLabel>
+          <MonoLabel className="text-faint">02 — Work</MonoLabel>
           <h2 className="display mt-2 text-[clamp(2rem,8vw,3rem)]">
             Featured work
           </h2>
@@ -187,7 +187,7 @@ export default function Projects() {
       className="section relative overflow-hidden"
     >
       <div className="pointer-events-none absolute top-8 left-4 z-20 px-2 sm:left-8 lg:left-10">
-        <MonoLabel className="text-faint">01 — Work</MonoLabel>
+        <MonoLabel className="text-faint">02 — Work</MonoLabel>
         <h2 className="display mt-2 text-[clamp(2rem,5vw,3.5rem)]">
           Featured work
         </h2>

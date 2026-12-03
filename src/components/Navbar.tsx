@@ -6,9 +6,9 @@ import { SITE } from "@/lib/constants";
 import { useTheme } from "@/components/theme/ThemeProvider";
 
 const navLinks = [
+  { href: "#experience", label: "Experience" },
   { href: "#work", label: "Work" },
   { href: "#skills", label: "Skills" },
-  { href: "#experience", label: "Experience" },
   { href: "#about", label: "About" },
 ];
 

@@ -10,7 +10,7 @@ export default function LiveSystem() {
       <Container className="py-16 sm:py-20 lg:py-24">
         <div className="col-full mb-8 flex flex-col gap-2 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <MonoLabel>02 — Live system</MonoLabel>
+            <MonoLabel>03 — Live system</MonoLabel>
             <h2 className="display mt-3 text-[clamp(2.25rem,5vw,3.75rem)]">
               Aayla in production
             </h2>
