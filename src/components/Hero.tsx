@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { SITE } from "@/lib/constants";
 import Container from "@/components/ui/Container";
@@ -12,7 +11,7 @@ import {
   splitChars,
 } from "@/lib/motion";
 
-/** Hero: compact name, strong CTAs, portrait on the right. */
+/** Hero: name, role, proof, CTAs — no portrait. */
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const firstRef = useRef<HTMLSpanElement>(null);
@@ -20,7 +19,6 @@ export default function Hero() {
   const scrambleRef = useRef<HTMLParagraphElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<SVGCircleElement>(null);
-  const portraitRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const firstEl = firstRef.current;
@@ -65,21 +63,6 @@ export default function Hero() {
           ease: "power3.out",
           delay: 0.05,
         });
-
-        if (portraitRef.current) {
-          gsap.fromTo(
-            portraitRef.current,
-            { opacity: 0, y: 40, scale: 1.04 },
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              duration: 1.1,
-              ease: "power3.out",
-              delay: 0.15,
-            }
-          );
-        }
 
         if (scrambleEl) {
           killScramble = scrambleText(
@@ -174,8 +157,7 @@ export default function Hero() {
       <HeroWebGL />
 
       <Container className="relative z-10 min-h-[calc(100svh-4rem)] items-center py-12 sm:py-16 lg:py-20">
-        {/* Left copy */}
-        <div className="col-span-12 flex flex-col justify-center gap-6 lg:col-span-6 lg:gap-7 xl:col-span-6">
+        <div className="col-span-12 flex max-w-3xl flex-col justify-center gap-6 lg:col-span-9 lg:gap-7">
           <div className="inline-flex w-fit items-center gap-2 border border-line px-3 py-1.5 backdrop-blur-sm">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-fg opacity-50" />
@@ -186,7 +168,6 @@ export default function Hero() {
             </MonoLabel>
           </div>
 
-          {/* Controlled two-line name — one word per line */}
           <h1 className="display text-[clamp(2.75rem,7.5vw,5.25rem)] text-fg">
             <span className="block overflow-hidden">
               <span ref={firstRef} className="inline-block whitespace-nowrap">
@@ -206,7 +187,7 @@ export default function Hero() {
             aria-label={`${SITE.role} / ${SITE.tagline}`}
           />
 
-          <p className="max-w-md text-sm leading-relaxed text-muted sm:text-base">
+          <p className="max-w-xl text-sm leading-relaxed text-muted sm:text-base">
             {SITE.proofLine}
           </p>
 
@@ -252,35 +233,6 @@ export default function Hero() {
               </svg>
               <span>Download resume</span>
             </a>
-          </div>
-        </div>
-
-        {/* Right portrait */}
-        <div className="col-span-12 mt-10 flex items-center justify-center lg:col-span-6 lg:mt-0 lg:justify-end">
-          <div
-            ref={portraitRef}
-            className="relative w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[420px]"
-          >
-            <div className="absolute -inset-3 border border-line sm:-inset-4" />
-            <div className="absolute -top-3 -left-3 h-8 w-8 border-t border-l border-fg sm:-top-4 sm:-left-4" />
-            <div className="absolute -right-3 -bottom-3 h-8 w-8 border-r border-b border-fg sm:-right-4 sm:-bottom-4" />
-
-            <div className="relative aspect-[3/4] overflow-hidden border border-line bg-surface">
-              <Image
-                src="/profile.png"
-                alt={SITE.name}
-                fill
-                priority
-                sizes="(max-width: 1024px) 380px, 420px"
-                className="object-cover object-top grayscale contrast-[1.1]"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/50 via-transparent to-transparent" />
-            </div>
-
-            <div className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
-              <span>Portrait</span>
-              <span>PNG · /profile.png</span>
-            </div>
           </div>
         </div>
       </Container>
